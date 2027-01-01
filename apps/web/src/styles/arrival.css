@@ -1,0 +1,637 @@
+/* Layout measured against a 1672 × 941 frame. The type remains live,
+   independently sized and selectable at every breakpoint. */
+:root[data-area='home'] {
+  --ivory: #fff1d8;
+  --book-face:
+    'Songti SC', STSong, 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', SimSun, serif;
+}
+:root[data-area='home'][data-mode='explore'] {
+  --bar: clamp(68px, 6vw, 123px);
+}
+[data-area='home'] .monogram {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.86vw, 40px);
+  color: var(--gold);
+}
+[data-area='home'] .monogram .brand {
+  font: 500 clamp(18px, 1.59vw, 34px)/1 var(--book-face);
+  gap: 0.55em;
+  letter-spacing: 0.07em;
+  color: inherit;
+}
+[data-area='home'] .monogram em {
+  font:
+    italic 0.84em 'Times New Roman',
+    serif;
+  letter-spacing: 0.035em;
+}
+[data-area='home'] .star-mark {
+  display: grid;
+  place-items: center;
+  width: clamp(43px, 3.6vw, 80px);
+  height: 48px;
+}
+[data-area='home'] .star-mark svg {
+  width: 100%;
+  height: auto;
+  transition:
+    filter 0.25s,
+    transform 0.7s;
+}
+[data-area='home'] .star-mark:hover svg {
+  filter: drop-shadow(0 0 6px #ffde86);
+  transform: rotate(-12deg);
+}
+[data-area='home'][data-mode='explore'] .mast {
+  --gold: #f8dda9;
+  --line: #fff3d2ad;
+  --panel: #0c151eee;
+  --muted: var(--ivory);
+  background: transparent;
+  color: var(--ivory);
+  border: 0;
+  margin-bottom: calc(0px - var(--bar));
+  backdrop-filter: none;
+  transition: background-color 0.38s;
+  text-shadow: 0 2px 6px #070d15a8;
+}
+[data-area='home'][data-mode='explore'] .mast.scrolled {
+  background-color: #081019ed;
+  backdrop-filter: blur(15px);
+}
+[data-area='home'][data-mode='explore'] .monogram {
+  color: inherit;
+}
+[data-area='home'][data-mode='explore'] .mast-inner {
+  width: 91.6%;
+  padding-left: 0.23%;
+}
+[data-area='home'][data-mode='explore'] .tools kbd {
+  display: none;
+}
+[data-area='home'][data-mode='explore'] .tools svg {
+  width: 1.38em;
+  height: auto;
+}
+[data-area='home'][data-mode='explore'] .tools .lang {
+  color: inherit;
+  font:
+    1.04em/1 Georgia,
+    serif;
+  letter-spacing: 0.09em;
+  padding-left: 1.45vw;
+}
+[data-area='home'][data-mode='explore'] .tools,
+[data-area='home'][data-mode='explore'] .mast nav a {
+  font: 500 clamp(15px, 1.15vw, 25px)/1.5 var(--book-face);
+  letter-spacing: 0.095em;
+}
+[data-area='home'][data-mode='explore'] .tools {
+  gap: clamp(14px, 2vw, 42px);
+}
+[data-area='home'][data-mode='explore'] .tool {
+  gap: 0.56em;
+}
+[data-area='home'][data-mode='explore'] .mode-switch {
+  letter-spacing: 0.085em;
+}
+[data-area='home'][data-mode='explore'] .mast nav a[aria-current] {
+  color: #ffedc9;
+}
+@media (min-width: 901px) {
+  [data-area='home'][data-mode='explore'] .mast nav {
+    position: absolute;
+    left: 50.35%;
+    transform: translateX(-50%);
+    gap: clamp(29px, 4.25vw, 93px);
+  }
+  [data-area='home'][data-mode='explore'] .mast nav a::after {
+    content: '';
+    position: absolute;
+    bottom: calc(50% - 1.28em);
+    left: 0;
+    height: 1.5px;
+    width: calc(100% - 0.08em);
+    transform: none;
+    background: currentColor;
+    box-shadow: none;
+    opacity: 0;
+    transition: opacity 0.28s;
+  }
+  [data-area='home'][data-mode='explore'] .mast nav a:is([aria-current], :hover, :focus-visible)::after {
+    opacity: 1;
+  }
+}
+[data-area='home'] .gate {
+  --gold: #f5daa8;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(max(510px, 48vw), 100svh, 65vw);
+  container-type: size;
+  color: var(--ivory);
+  background: #10181e;
+  font-family: var(--book-face);
+}
+.gate .landscape,
+.gate .landscape::after,
+.gate .backdrop,
+.gate #dragon {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.gate .landscape {
+  user-select: none;
+}
+.gate .film-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100cqw, 177.6833cqh);
+  aspect-ratio: 1672/941;
+}
+.gate .film-frame :is(canvas, img, picture) {
+  pointer-events: none;
+}
+.gate .landscape::after {
+  content: '';
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #00061133, transparent 14%, transparent 85%, #03080f18),
+    radial-gradient(ellipse 30% 33% at 23% 55%, #00060f30, transparent);
+}
+.gate :is(.room, #wake) {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  translate: -50% -50%;
+}
+.gate #wake {
+  left: 54.2%;
+  top: 22%;
+  width: 12%;
+  height: 14%;
+  border-radius: 50%;
+}
+.gate .room {
+  width: clamp(42px, 4.6vw, 110px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: var(--x);
+  top: var(--y);
+}
+.gate .room-about {
+  --x: 50.5%;
+  --y: 48%;
+}
+.gate .room-blog {
+  --x: 68.5%;
+  --y: 28.8%;
+}
+.gate .room-works {
+  --x: 77.2%;
+  --y: 48.2%;
+}
+.gate .room-contact {
+  --x: 82.7%;
+  --y: 61.4%;
+}
+.gate .locator {
+  position: absolute;
+  bottom: 84%;
+  padding: 7px 13px;
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+  background: #0c171fdb;
+  box-shadow: 0 2px 16px #070b1355;
+  border: 1px solid #e8deb975;
+  pointer-events: none;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--ivory);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.gate .room:is(:focus-visible, :hover) {
+  z-index: 1;
+}
+.gate .room:is(:focus-visible, :hover) .locator {
+  opacity: 1;
+  transform: none;
+}
+.gate .foyer {
+  position: absolute;
+  top: 53.48%;
+  left: 13.72%;
+  translate: 0 -50%;
+  color: var(--ivory);
+  font-size: clamp(15px, min(1.195vw, 2.36svh), 26px);
+  text-shadow:
+    0 1px 4px #01070b99,
+    0 3px 24px #01071048;
+}
+.gate .eyebrow {
+  font:
+    1em/1.3 'Times New Roman',
+    serif;
+  color: inherit;
+  letter-spacing: 0.395em;
+}
+.gate h1 {
+  font-size: 4em;
+  letter-spacing: 0.17em;
+  line-height: 1.18;
+  font-weight: 500;
+  margin: 0.13em 0 0.32em -0.055em;
+  white-space: nowrap;
+}
+.gate:lang(en) h1 {
+  letter-spacing: -0.025em;
+  font-family: Baskerville, Georgia, serif;
+  font-size: 4.2em;
+}
+.gate .motto {
+  font-size: 1.46em;
+  line-height: 1.4;
+  letter-spacing: 0.115em;
+}
+.gate .bio {
+  font-size: 1.04em;
+  letter-spacing: 0.097em;
+  line-height: 1.55;
+  margin-top: 0.42em;
+}
+.gate .actions {
+  margin-top: 2.15em;
+  gap: 2.25em;
+  flex-wrap: nowrap;
+}
+.gate :is(.explore, .read-book) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.68em;
+  min-height: 44px;
+  height: 2.55em;
+  letter-spacing: 0.11em;
+  white-space: nowrap;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.gate .explore {
+  border: 1px solid currentColor;
+  width: 9.6em;
+  background: #0b11171f;
+}
+.gate .explore svg,
+.gate .read-book svg {
+  height: 1.44em;
+  width: auto;
+  stroke-width: 1.15;
+}
+.gate .explore svg {
+  transition: transform 0.35s;
+}
+.gate .explore:is(:focus-visible, :hover) {
+  color: #fff5dd;
+  background: #f2d59b26;
+}
+.gate .explore:hover svg {
+  transform: translateX(4px);
+}
+.gate:lang(en) :is(.bio, .motto, .read-book, .explore) {
+  font-family: Baskerville, Georgia, serif;
+  letter-spacing: 0.015em;
+}
+.gate:lang(en) .eyebrow {
+  font-size: 0.88em;
+}
+.gate .scene-bar {
+  position: absolute;
+  bottom: clamp(14px, 2.85%, 40px);
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  color: var(--ivory);
+  font-size: clamp(14px, 1vw, 22px);
+  text-shadow: 0 2px 5px #000;
+}
+.gate .scene-bar > * {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  height: 44px;
+}
+.gate .scene-bar button {
+  margin-left: 3.75%;
+  letter-spacing: 0.1em;
+}
+.gate .scene-bar span {
+  display: flex;
+  align-items: center;
+  gap: 0.72em;
+}
+.gate .scene-bar span svg {
+  width: 1.55em;
+  height: auto;
+  stroke-width: 1.55;
+}
+.gate .scene-bar :is([aria-checked='false'] .on, [aria-checked='true'] .off) {
+  display: none;
+}
+.gate .scroll-cue {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 54px;
+}
+.gate .scroll-cue svg {
+  width: clamp(26px, 2.4vw, 50px);
+  height: auto;
+  transition: transform 0.3s;
+}
+.gate .scroll-cue:hover svg {
+  transform: translateY(4px);
+}
+#map .map-way {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 18px 4px;
+  font: 20px var(--serif);
+}
+#map .map-way span {
+  margin-left: auto;
+  font: 14px var(--sans);
+  color: var(--muted);
+}
+#map #call {
+  margin-top: 22px;
+}
+[data-area='home'][data-mode='explore'] #selected {
+  padding-top: clamp(46px, 5.8vw, 115px);
+}
+[data-area='home'][data-mode='read'] .gate {
+  height: auto;
+  container-type: normal;
+  background: var(--bg);
+  color: var(--ink);
+  --gold: var(--ink);
+  font-family: var(--sans);
+}
+[data-mode='read'] .gate .foyer {
+  position: static;
+  translate: none;
+  text-shadow: none;
+  color: var(--ink);
+  font-size: 16px;
+  width: var(--wrap);
+  margin: clamp(36px, 5vw, 75px) auto 36px;
+}
+[data-mode='read'] .gate h1 {
+  font: 600 clamp(32px, 5vw, 67px)/1.3 var(--serif);
+  letter-spacing: 0.02em;
+  white-space: normal;
+  margin: 0.26em 0;
+}
+[data-mode='read'] .gate .eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+}
+[data-mode='read'] .gate .actions {
+  justify-content: flex-start;
+  gap: 20px;
+  margin-top: 20px;
+}
+[data-mode='read'] .gate .read-book {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 1050px) {
+  [data-area='home'][data-mode='explore'] .mast nav {
+    gap: 2.8vw;
+  }
+  .gate .foyer {
+    left: 10.5%;
+    font-size: clamp(14px, 1.45vw, 16px);
+  }
+  .gate .eyebrow {
+    letter-spacing: 0.26em;
+  }
+}
+@media (max-width: 900px) {
+  [data-area='home'][data-mode='explore'] .mast-inner {
+    width: 92.5%;
+    padding-left: 0;
+  }
+  [data-area='home'][data-mode='explore'] .mast nav.opened {
+    gap: 0;
+  }
+  [data-area='home'][data-mode='explore'] .tools {
+    gap: 6px;
+  }
+  [data-area='home'][data-mode='explore'] .tools button {
+    min-width: 40px;
+  }
+  [data-area='home'][data-mode='explore'] .tools svg {
+    width: 22px;
+  }
+  [data-area='home'] .monogram {
+    gap: 9px;
+  }
+  .gate .foyer {
+    left: 7.5%;
+  }
+}
+@media (max-width: 900px) and (max-aspect-ratio: 6/5) {
+  [data-area='home'] .gate {
+    height: clamp(max(610px, 136vw), 100svh, 224vw);
+  }
+  .gate .film-frame {
+    width: max(100cqw, 51.29cqh);
+    aspect-ratio: 898/1751;
+    top: min(0px, calc(16cqh - 30cqw));
+    transform: translateX(-50%);
+  }
+  .gate .landscape::after {
+    background:
+      linear-gradient(0deg, #040a1299, #040810ad 17%, #03081094 34%, transparent 53%),
+      linear-gradient(180deg, #04071066, transparent 14%);
+  }
+  .gate .foyer {
+    left: 0;
+    width: 100%;
+    top: 71.4%;
+    translate: 0 -50%;
+    text-align: center;
+    font-size: clamp(14px, min(3.78vw, 1.93cqh), 20px);
+  }
+  .gate .eyebrow {
+    justify-content: center;
+    letter-spacing: 0.32em;
+    font-size: 0.81em;
+  }
+  .gate h1 {
+    font-size: 3.59em;
+    letter-spacing: 0.15em;
+    margin: 0.21em -0.15em 0.31em 0;
+  }
+  .gate:lang(en) h1 {
+    font-size: 3.65em;
+  }
+  .gate .motto {
+    font-size: 1.29em;
+    letter-spacing: 0.075em;
+  }
+  .gate .bio {
+    font-size: 0.97em;
+    letter-spacing: 0.055em;
+    margin-top: 0.5em;
+  }
+  .gate .actions {
+    gap: 1.77em;
+    justify-content: center;
+    margin-top: 1.85em;
+  }
+  .gate .explore {
+    width: 9em;
+  }
+  .gate .scene-bar {
+    bottom: max(1.8%, env(safe-area-inset-bottom));
+  }
+  .gate .scene-bar button {
+    margin-left: 6%;
+    font-size: 13px;
+  }
+  .gate .scene-bar span {
+    gap: 7px;
+  }
+  .gate #wake {
+    left: 55%;
+    top: 19%;
+    width: 28%;
+    height: 11%;
+  }
+  .gate .room {
+    width: clamp(41px, 9vw, 58px);
+  }
+  .gate .room-about {
+    --x: 46.7%;
+    --y: 36.1%;
+  }
+  .gate .room-blog {
+    --x: 70.9%;
+    --y: 25.2%;
+  }
+  .gate .room-works {
+    --x: 78%;
+    --y: 36.1%;
+  }
+  .gate .room-contact {
+    --x: 86%;
+    --y: 43.2%;
+  }
+  .gate .room-contact .locator {
+    right: 17%;
+  }
+  [data-mode='read'] .gate .foyer {
+    text-align: left;
+  }
+  [data-mode='read'] .gate .eyebrow {
+    justify-content: start;
+  }
+}
+@media (max-width: 900px) and (aspect-ratio > 6/5) {
+  [data-area='home'] .gate {
+    height: max(415px, 100svh);
+  }
+  .gate .foyer {
+    font-size: clamp(12px, 1.68vw, 14px);
+    left: 8%;
+  }
+  .gate .actions {
+    width: max-content;
+    gap: 1.4em;
+    margin-top: 1.4em;
+  }
+  .gate .room {
+    width: 40px;
+  }
+  .gate .room-about {
+    --x: 52%;
+  }
+}
+/* On wide landscape phones the left lantern is fully in frame. */
+@media (min-width: 660px) and (max-width: 900px) and (min-aspect-ratio: 5/3) {
+  .gate .foyer {
+    left: 14.5%;
+  }
+}
+@media (max-width: 370px) {
+  [data-area='home'] .monogram {
+    gap: 5px;
+  }
+  [data-area='home'] .monogram .brand {
+    gap: 0.4em;
+    font-size: 16px;
+  }
+  [data-area='home'][data-mode='explore'] .tools {
+    gap: 0;
+  }
+  .gate .actions {
+    gap: 1.25em;
+  }
+}
+/* Compact portrait screens use the shadow beside the bridge, leaving
+   the travellers and right-hand lanterns above and to the right of the copy. */
+@media (max-width: 900px) and (min-aspect-ratio: 2/3) and (max-aspect-ratio: 6/5) {
+  [data-area='home'] .gate {
+    height: max(600px, 100svh);
+  }
+  .gate .film-frame {
+    top: calc(30cqh - 52cqw);
+  }
+  .gate .landscape::after {
+    background:
+      radial-gradient(ellipse 60% 39% at 23% 69%, #050910aa, transparent),
+      linear-gradient(0deg, #04081073, transparent 40%, transparent 84%, #050a105e);
+  }
+  .gate .foyer {
+    left: 7%;
+    width: max-content;
+    top: 69%;
+    font-size: clamp(13px, 2.03cqh, 18px);
+    text-align: left;
+  }
+  .gate .eyebrow,
+  .gate .actions {
+    justify-content: flex-start;
+  }
+  .gate .room {
+    width: clamp(41px, 8vw, 52px);
+  }
+  .gate:lang(en) .motto {
+    font-size: 1.18em;
+  }
+}
+@media (max-width: 900px) and (min-aspect-ratio: 2/3) and (max-aspect-ratio: 6/5) and (max-height: 660px) {
+  .gate .foyer {
+    top: 71%;
+  }
+  .gate .actions {
+    margin-top: 1.1em;
+  }
+}

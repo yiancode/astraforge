@@ -1,0 +1,627 @@
+---
+import type { Post, Work } from '@astraforge/content'
+import { site } from '@site'
+import { words } from '@astraforge/theme'
+
+interface Props {
+  lang: 'zh' | 'en'
+  post: Post
+  posts: Post[]
+  related: Work
+}
+const { lang, post, posts, related } = Astro.props
+const zh = lang === 'zh'
+const index = posts.findIndex((item) => item.slug === post.slug)
+const next = posts.length > 1 ? posts[(index + 1) % posts.length] : undefined
+const links = [
+  { label: zh ? '关联作品' : 'Related project', item: related },
+  { label: zh ? '下一篇' : 'Read next', item: next },
+]
+const directory = zh ? '/blog/' : '/en/blog/'
+---
+<div class="wrap reader" data-reader={lang + ':' + post.slug}>
+  <nav class="return" aria-label={zh ? '文章导航' : 'Article navigation'}>
+    <a href={directory}>
+      <svg aria-hidden="true" width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M22 7H2m6-6L2 7l6 6"/></svg>
+      {words[lang].book}
+    </a>
+    <button class="resume" type="button" hidden>{zh ? '继续上次阅读' : 'Resume reading'} <span></span></button>
+  </nav>
+  <article class="spread" data-reading>
+    <header class="left">
+      <div class="inside">
+        <img class="plate" src={post.image} alt="" width="383" height="512"/>
+        <div class="folio">
+          <div class="line">
+            <span>{post.category}</span><span aria-hidden="true">✧</span>
+            <time datetime={post.date}>{post.date.slice(0,10).replaceAll('-', '.')}</time>
+          </div>
+          <h1>{post.title}</h1>
+          <p>{post.summary}</p>
+          <div class="byline">
+            <span>{site.author[lang]}</span><span class="dot" aria-hidden="true"></span><span>{post.series}</span>
+          </div>
+          <progress hidden value="0" max="100" aria-label={zh ? '阅读进度' : 'Reading progress'}></progress>
+        </div>
+      </div>
+    </header>
+
+    <div class="right">
+      <div class="prose"><slot/></div>
+      <div class="colophon">
+        <div class="tags">{post.tags.map(tag => <span>#{tag}</span>)}</div>
+        <div class="stamp" hidden>
+          <svg aria-hidden="true" width="66" height="66" viewBox="0 0 66 66" fill="none" stroke="currentColor">
+            <circle cx="33" cy="33" r="31" stroke-width="1.8"/>
+            <circle cx="33" cy="33" r="28" stroke-dasharray=".8 2.6"/>
+            <path d="M19 22Q33 10 47 22M19 44Q33 56 47 44"/>
+            <path d="M8 33Q13 32 14 26Q15 32 20 33Q15 34 14 40Q13 34 8 33M46 33Q51 32 52 26Q53 32 58 33Q53 34 52 40Q51 34 46 33" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>{zh ? '已阅' : 'READ'}</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <nav class="further" aria-label={zh ? '延伸阅读' : 'Keep exploring'}>
+    {links.map(({label, item}) => item && (
+      <a href={item.href}>
+        <img src={item.image} width="60" height="78" loading="lazy" alt=""/>
+        <div><span>{label}</span><strong>{item.title}</strong></div>
+        <svg aria-hidden="true" viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 6h26m-6-5 6 5-6 5"/></svg>
+      </a>
+    ))}
+  </nav>
+</div>
+<style>
+  .reader {
+    max-width: 1180px;
+    padding: clamp(20px, 3vw, 42px) 0 70px;
+    --paper: #f6eddb;
+    --letter: #2e281f;
+    --shade: #645541;
+    --accent: #824621;
+    --rule: #94754e50;
+  }
+  .reader * {
+    box-sizing: border-box;
+  }
+  .return,
+  .return a,
+  .line,
+  .byline,
+  .colophon,
+  .further a,
+  .tags {
+    display: flex;
+    align-items: center;
+  }
+  .return {
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+    min-height: 44px;
+  }
+  .return a,
+  .resume {
+    padding: 10px 0;
+    min-height: 44px;
+    color: var(--gold);
+    font: 14px/1.4 var(--sans);
+    gap: 12px;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+  }
+  .resume {
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+  }
+  .resume span {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .return a:hover,
+  .resume:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .reader [hidden] {
+    display: none;
+  }
+  .spread {
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+    position: relative;
+    color: var(--letter);
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(at top left, #fff9, transparent 68%),
+      repeating-linear-gradient(117deg, #98794808 0 1px, transparent 1px 3px);
+    border-radius: 8px 12px 12px 9px;
+    box-shadow:
+      0 2px #b39c75,
+      0 4px #e6dabe,
+      0 5px #a89270,
+      0 7px #ddd0ae,
+      0 8px #917952,
+      0 10px 0 3px #3c2f22,
+      0 20px 38px #0003;
+  }
+  .left {
+    position: relative;
+    padding: clamp(30px, 3.4vw, 48px);
+    background: linear-gradient(90deg, #6e4e2114, transparent 3%, #c6a97419 87%, #4e331627 98%, #412b1461);
+    border-right: 1px solid var(--rule);
+  }
+  .inside {
+    position: sticky;
+    top: 96px;
+  }
+  .plate {
+    display: block;
+    width: 100%;
+    height: clamp(155px, 22vw, 300px);
+    object-fit: cover;
+    object-position: center 51%;
+    border-radius: 2px;
+    outline: 1px solid #e9ce9180;
+    outline-offset: -8px;
+  }
+  .line,
+  .byline {
+    color: var(--shade);
+    gap: 11px;
+    font: 13px/1.45 var(--sans);
+    flex-wrap: wrap;
+    letter-spacing: 0.035em;
+  }
+  .line {
+    margin-top: 24px;
+    color: var(--accent);
+  }
+  .line time {
+    font-family: var(--sans);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .byline {
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+  }
+  .dot {
+    width: 3px;
+    height: 3px;
+    background: currentColor;
+    border-radius: 50%;
+  }
+  .folio h1 {
+    margin: 18px 0;
+    font: 600 clamp(26px, 2.2vw, 36px)/1.38 var(--serif);
+    text-wrap: pretty;
+    color: var(--letter);
+  }
+  .folio p {
+    margin: 0 0 24px;
+    color: var(--shade);
+    font: 15px/1.85 var(--sans);
+  }
+  progress {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin-top: 18px;
+    border: 0;
+    background: var(--rule);
+    accent-color: var(--accent);
+  }
+  progress::-webkit-progress-bar {
+    background: transparent;
+  }
+  progress::-moz-progress-bar {
+    background-color: var(--accent);
+  }
+  progress::-webkit-progress-value {
+    background: var(--accent);
+  }
+  .right {
+    min-width: 0;
+    padding: clamp(36px, 4.7vw, 72px) clamp(34px, 5vw, 76px) clamp(32px, 3vw, 48px);
+    background: linear-gradient(90deg, #4d301542, #8d673512 3%, transparent 9%, transparent 98%, #a17d5224);
+    border-radius: 0 12px 12px 0;
+  }
+  .prose {
+    color: var(--letter);
+    font: 400 clamp(17px, 1.28vw, 19px)/2 var(--serif);
+    letter-spacing: 0.012em;
+    overflow-wrap: anywhere;
+  }
+  .prose :global(p) {
+    color: inherit;
+    font: inherit;
+    margin: 1em 0;
+  }
+  .prose :global(h2),
+  .prose :global(h3) {
+    font: 600 1.44em/1.46 var(--serif);
+    color: inherit;
+    letter-spacing: 0.02em;
+    scroll-margin-top: 100px;
+    margin: 1.9em 0 0.7em;
+    text-wrap: balance;
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose :global(h3) {
+    font-size: 1.14em;
+    color: var(--accent);
+    margin-top: 1.65em;
+  }
+  .prose :global(blockquote) {
+    border-left: 2px solid var(--accent);
+    background: var(--rule);
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
+    margin: 1.5em 0;
+    padding: 0.9em 1.3em 0.95em;
+    color: var(--letter);
+  }
+  .prose :global(blockquote p) {
+    margin: 0;
+  }
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.4em;
+    list-style: revert;
+  }
+  .prose :global(li) {
+    margin-bottom: 0.72em;
+  }
+  .prose :global(li::marker) {
+    color: var(--accent);
+  }
+  .prose :global(a) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .prose :global(pre) {
+    overflow: auto;
+    max-width: 100%;
+    padding: 1rem;
+    font-size: 0.85em;
+  }
+  .prose :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+  .prose :global(::selection),
+  .folio ::selection {
+    background: #bf8c486b;
+    color: inherit;
+  }
+  .colophon {
+    border-top: 1px solid var(--rule);
+    margin-top: 34px;
+    padding-top: 18px;
+    min-height: 90px;
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .tags {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    color: var(--shade);
+    font: 13px/1.55 var(--sans);
+  }
+  .stamp {
+    display: grid;
+    place-items: center;
+    color: #943420;
+    transform: rotate(-12deg);
+    font: 700 15px/1 var(--serif);
+  }
+  .stamp > * {
+    grid-area: 1/1;
+  }
+  .stamp:lang(en) {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+  .further {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 6vw, 84px);
+    margin-top: 60px;
+  }
+  .further a {
+    gap: clamp(16px, 1.8vw, 24px);
+    text-decoration: none;
+    color: var(--ink);
+    border-block: 1px solid var(--line);
+    padding-block: 22px;
+  }
+  .further img {
+    flex: none;
+    width: 60px;
+    height: 78px;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+  .further span {
+    color: var(--muted);
+    display: block;
+    letter-spacing: 0.07em;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 5px;
+  }
+  .further strong {
+    font: 500 clamp(18px, 1.5vw, 23px)/1.42 var(--serif);
+  }
+  .further svg {
+    color: var(--gold);
+    margin-left: auto;
+    flex: none;
+  }
+  .further a:hover {
+    color: var(--gold);
+  }
+  :global(html[data-mode='read']) .reader {
+    max-width: 760px;
+    --shade: var(--muted);
+    --letter: var(--ink);
+    --accent: var(--gold);
+    --rule: var(--line);
+  }
+  :global(html[data-mode='read']) .spread {
+    display: block;
+    background: none;
+    box-shadow: none;
+  }
+  :global(html[data-mode='read']) .plate {
+    display: none;
+  }
+  :global(html[data-mode='read']) .inside {
+    display: block;
+    position: static;
+  }
+  :global(html[data-mode='read']) :is(.left, .right) {
+    padding: 18px 0 32px;
+    background: none;
+    border: 0;
+  }
+  :global(html[data-mode='read']) .folio h1 {
+    font-size: clamp(32px, 4vw, 48px);
+  }
+  :global(html[data-mode='read']) .stamp {
+    color: var(--gold);
+  }
+  @media (max-height: 800px) {
+    .inside {
+      position: static;
+    }
+  }
+  @media (max-width: 1000px) {
+    .spread {
+      display: block;
+    }
+    .left {
+      padding: 32px 34px 0;
+      background: none;
+      border: 0;
+    }
+    .inside {
+      display: grid;
+      grid-template-columns: min(25%, 160px) 1fr;
+      gap: 26px;
+      align-items: center;
+      position: static;
+    }
+    .plate {
+      height: auto;
+      aspect-ratio: 0.75;
+    }
+    .line {
+      margin-top: 0;
+    }
+    .folio h1 {
+      margin: 10px 0;
+    }
+    .folio p {
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .byline {
+      padding-top: 12px;
+    }
+    .right {
+      background: none;
+    }
+    .further {
+      gap: 24px;
+    }
+  }
+  @media (max-width: 760px) {
+    .further {
+      grid-template-columns: 1fr;
+      gap: 0;
+      margin-top: 40px;
+    }
+    .further a + a {
+      border-top: 0;
+    }
+  }
+  @media (max-width: 620px) {
+    .return a,
+    .resume {
+      font-size: 13px;
+      gap: 6px;
+    }
+    .left {
+      padding: 24px 22px 0;
+    }
+    .inside {
+      display: block;
+    }
+    .plate {
+      width: 100%;
+      height: clamp(130px, 40vw, 210px);
+      object-position: 50% 64%;
+      margin-bottom: 20px;
+    }
+    .right {
+      padding: 28px 22px 24px;
+    }
+    .prose {
+      font-size: 17px;
+      line-height: 1.93;
+    }
+    .prose :global(h2) {
+      font-size: 1.25em;
+    }
+    .prose :global(blockquote) {
+      padding: 0.7em 1em;
+    }
+    .further img {
+      width: 48px;
+      height: 64px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-mode='read']):not([data-motion='off'])) .stamp:not([hidden]) {
+      animation: imprint 0.35s ease-out both;
+    }
+  }
+  @keyframes imprint {
+    0% {
+      opacity: 0;
+      transform: scale(1.45) rotate(-6deg);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(0.95) rotate(-12deg);
+    }
+    100% {
+      transform: scale(1) rotate(-12deg);
+    }
+  }
+</style>
+<script>
+  const reader = document.querySelector<HTMLElement>('[data-reader]')
+  if (reader) {
+    const key = 'astra:reading:' + reader.dataset.reader
+    const prose = reader.querySelector<HTMLElement>('.prose')!
+    const progress = reader.querySelector('progress')!
+    const stamp = reader.querySelector<HTMLElement>('.stamp')!
+    const resume = reader.querySelector<HTMLButtonElement>('.resume')!
+    const preferences = document.documentElement.dataset
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    const animate = () => !motion.matches && preferences.mode !== 'read' && preferences.motion !== 'off'
+    let previous = 0
+    try {
+      previous = Number(localStorage.getItem(key)) || 0
+    } catch {
+      /* private mode */
+    }
+    if (previous >= 5 && previous < 100 && !location.hash) {
+      resume.querySelector('span')!.textContent = previous + '%'
+      resume.hidden = false
+    }
+    if (previous === 100) stamp.hidden = false
+    const measure = () => {
+      const box = prose.getBoundingClientRect()
+      const start = Math.max(0, box.top + scrollY - 100)
+      const end = Math.max(start + 1, box.bottom + scrollY - innerHeight + 32)
+      return { start, end }
+    }
+    resume.addEventListener('click', () => {
+      const { start, end } = measure()
+      resume.hidden = true
+      window.scrollTo({
+        top: start + (previous / 100) * (end - start),
+        behavior: animate() ? 'smooth' : 'instant',
+      })
+    })
+    progress.hidden = false
+    let saved = previous
+    let frame = 0
+    const refresh = () => {
+      frame = 0
+      const { start, end } = measure()
+      const percent = Math.max(0, Math.min(100, Math.floor((100 * (scrollY - start)) / (end - start))))
+      progress.value = percent
+      if (percent >= previous) resume.hidden = true
+      if (percent === 100) stamp.hidden = false
+      if (percent < 5 || percent === saved || (percent < previous && !resume.hidden)) return
+      if (saved === 100 && !stamp.hidden) return
+      saved = percent
+      try {
+        localStorage.setItem(key, String(percent))
+      } catch {
+        /* private mode */
+      }
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(refresh)
+    }
+    addEventListener('scroll', schedule, { passive: true })
+    addEventListener('resize', schedule)
+    addEventListener('pageshow', schedule)
+    refresh()
+
+    // Only a fresh navigation from another page on this site earns an ink entrance.
+    const entry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    const origin = document.referrer ? new URL(document.referrer) : undefined
+    if (
+      animate() &&
+      entry?.type === 'navigate' &&
+      origin?.origin === location.origin &&
+      origin.pathname !== location.pathname &&
+      !location.hash &&
+      scrollY < 8
+    ) {
+      import('gsap')
+        .then(({ gsap }) => {
+          if (!animate() || scrollY > 8 || performance.now() > 2400) return
+          const lines = Array.from(prose.children).slice(0, 4)
+          const observer = new MutationObserver(() => {
+            if (!animate()) finish()
+          })
+          const finish = () => {
+            observer.disconnect()
+            motion.removeEventListener('change', finish)
+            window.removeEventListener('scroll', finish)
+            ink.progress(1)
+          }
+          const ink = gsap.fromTo(
+            lines,
+            { opacity: 0.55, maskImage: 'radial-gradient(ellipse at 0% 10%, #000 0%, transparent 38%)' },
+            {
+              opacity: 1,
+              maskImage: 'radial-gradient(ellipse at 0% 10%, #000 105%, transparent 150%)',
+              duration: 0.49,
+              stagger: 0.065,
+              ease: 'power2.out',
+              clearProps: 'maskImage,opacity',
+              onComplete: () => {
+                observer.disconnect()
+                motion.removeEventListener('change', finish)
+                window.removeEventListener('scroll', finish)
+              },
+            },
+          )
+          observer.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-mode', 'data-motion'],
+          })
+          motion.addEventListener('change', finish)
+          window.addEventListener('scroll', finish, { once: true, passive: true })
+        })
+        .catch(() => {
+          /* The static article needs no animation runtime. */
+        })
+    }
+  }
+</script>

@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro'
+import '../styles/crossing.css'
+import { words } from '@astraforge/theme'
+import type { Lang } from '@astraforge/content'
+interface Props { lang: Lang }
+const {lang}=Astro.props
+const cn=lang==='zh', t=words[lang]
+---
+<dialog id="journey" aria-label={cn?'穿过石桥，进入铸星书院':'Journey across the bridge'}>
+  <div class="journey-view"></div>
+  <div class="journey-lens"></div>
+  <div class="journey-head">
+    <button id="leave" data-close><Icon name="left" size={23}/>{cn?'返回首页':'Home'}</button>
+    <div class="journey-place"><span></span><strong>{cn?'跨湖石桥':'Lake Bridge'}</strong><span></span></div>
+    <div class="journey-tools">
+      <button data-pref="sound" role="switch" aria-checked="false" aria-label={cn?'环境音':'Atmosphere'} title={cn?'环境音':'Atmosphere'}>
+        <span class="mute"><Icon name="mute" size={21}/></span><span class="hear"><Icon name="sound" size={21}/></span>
+      </button>
+      <button data-open="map" title={t.menu} aria-label={t.menu}><Icon name="compass" size={23}/><span>{cn?'地图':'Map'}</span></button>
+    </div>
+  </div>
+  <div class="journey-loading" role="status"><Icon name="star" size={32}/><span>{cn?'正走向石桥':'Approaching the bridge'}</span></div>
+  <div class="journey-failed" hidden>
+    <p>{cn?'当前浏览器无法加载三维场景，可以重试或打开书院地图。':'The 3D view could not load. Retry or use the academy map.'}</p>
+    <button id="retry-trip">{cn?'重新进入':'Retry'}</button>
+  </div>
+  <div class="journey-notice" aria-live="polite">
+    <small>ASTRAFORGE ACADEMY</small>
+    <p>{cn?'欢迎来到铸星书院':'Welcome to Astraforge'}</p>
+  </div>
+  <div class="journey-actions">
+    <div id="stick" aria-label={cn?'拖动摇杆行走':'Move with the joystick'} role="group"><i></i></div>
+    <span class="journey-guide">{cn?'拖动环顾　·　点击地面或用 WASD 行走':'Drag to look  ·  Click the ground or use WASD to walk'}</span>
+    <span class="journey-touch">{cn?'拖动环顾 · 摇杆行走':'Drag to look · Stick to walk'}</span>
+    <div class="journey-right">
+      <button id="walk-toggle"><i></i><span>{cn?'停下':'Stop'}</span></button>
+      <button id="shortcut"><span>{cn?'直达大厅':'Enter hall'}</span><Icon name="arrow" size={20}/></button>
+    </div>
+  </div>
+</dialog>

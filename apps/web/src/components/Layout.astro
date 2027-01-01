@@ -1,0 +1,100 @@
+---
+import { site } from '@site'
+import { words, commands, type Area } from '@astraforge/theme'
+import { path, type Lang, type Post, type Work } from '@astraforge/content'
+import Icon from './Icon.astro'
+import '../styles/main.css'
+interface Props {
+  lang: Lang
+  area: Area
+  route: string
+  title: string
+  description?: string
+  posts: Post[]
+  works: Work[]
+  image?: string
+}
+const { lang, area, route, title, description, posts, works, image } = Astro.props
+const t = words[lang],
+  cn = lang === 'zh',
+  routes = Object.keys(t.nav) as Area[]
+const url = (locale: Lang, area: Area) => path(locale, area === 'home' ? '' : area)
+const alternate = path(cn ? 'en' : 'zh', route)
+const rss = path(lang) + 'rss.xml'
+const origin = Astro.site || Astro.url
+const results = [...posts, ...works]
+---
+<!DOCTYPE html>
+<html lang={cn?'zh-CN':'en'} data-theme="dark" data-wand={site.features.wand?'walnut':'off'} data-allow-wand={String(site.features.wand)} data-mode="explore" data-sound="off" data-motion="on" data-area={area}>
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" type="image/svg+xml" href="/seal.svg"/>
+<title>{title} · {area==='home'?site.author[lang]:t.site}</title>
+<meta name="description" content={description||t.description}/>
+<meta property="og:title" content={title}/><meta property="og:description" content={description||t.description}/>
+<meta property="og:image" content={new URL(image||'/art/arrival.webp',origin).href}/>
+<link rel="canonical" href={new URL(Astro.url.pathname,origin)}/>
+{site.languages.map(l=><link rel="alternate" hreflang={l} href={new URL(path(l,route),origin)}/>)}
+<link rel="alternate" href={rss} type="application/rss+xml" title={t.book}/>
+<script is:inline>
+  try {
+    const root = document.documentElement.dataset;
+    const prefs = JSON.parse(localStorage.getItem('af:prefs')||'{}');
+    for (const [key,allowed] of Object.entries({mode:['explore','read'],theme:['dark','light'],motion:['on','off'],sound:['on','off'],wand:['walnut','ink','crystal','off']}))
+      if (allowed.includes(prefs[key]) && (key!=='wand'||root.allowWand==='true')) root[key]=prefs[key];
+  } catch {}
+</script>
+<noscript><style is:inline>button,.tools,.journal form,.controls,.contents,.scene-bar{display:none!important}
+@media (max-width:900px){.mast{height:auto!important}.mast-inner{flex-direction:column;padding:10px 0}.mast nav{display:flex!important;flex-wrap:wrap;justify-content:center;gap:14px!important}.mast nav a{min-height:34px}.mast nav a:after{display:none}}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">{cn?'跳到正文':'Skip to content'}</a>
+<header class="mast">
+ <div class="mast-inner">
+  {area==='home'?<div class="monogram">
+    <button class="star-mark" data-open="preferences" title={t.settings} aria-label={t.settings}>
+      <svg width="60" height="49" viewBox="0 0 60 49" fill="none" aria-hidden="true">
+        <ellipse cx="30" cy="27" rx="31" ry="8.4" transform="rotate(-32 30 27)" stroke="currentColor" stroke-width="1.12"/>
+        <path d="M27 1L28.6 19L39 10L30.6 21L49 22.5L30.6 24L40 35L28.6 26L27 44L25.4 26L14 35L23.4 24L5 22.5L23.4 21L14 10L25.4 19Z" fill="currentColor"/>
+        <circle cx="48" cy="10" r="1.6" fill="currentColor"/>
+      </svg>
+    </button>
+    <a class="brand" href={path(lang)} title={t.site}>{site.author.zh} <em>{site.author.en}</em></a>
+  </div>:<a class="brand" href={path(lang)}><img width="45" height="48" src="/seal.svg" alt=""/><span>{t.site}<small>{cn?t.brand:'A C A D E M Y'}</small></span></a>}
+  <nav aria-label={cn?'主导航':'Main'} id="nav">
+   {routes.map(a=><a href={url(lang,a)} aria-current={a===area?'page':undefined}>{t.nav[a]}</a>)}
+   <a href={alternate} class="mobile-only">{cn?'English':'简体中文'}</a>
+  </nav>
+  <div class="tools">
+   <button class="tool search-btn" data-open="search" aria-label={t.search} title={t.panel}><Icon name="search"/><kbd>⌘ K</kbd></button>
+   <button class="tool mode-switch" data-pref="mode" aria-label={t.read+" / "+t.explore}><Icon name="book"/><span class="only-explore">{t.read}</span><span class="only-read">{t.explore}</span></button>
+   {area!=='home'&&<button class="tool" data-open="preferences" aria-label={t.settings} title={t.settings}><Icon name="wand" size={21}/></button>}
+   <a href={alternate} aria-label={cn?'EN · English':'中文 · 简体中文'} class="lang">{cn?'EN':'中文'}</a>
+   <button class="tool mobile-only" aria-expanded="false" aria-controls="nav" id="menu" aria-label={cn?'菜单':'Navigation'}><Icon name="menu"/></button>
+  </div>
+ </div>
+</header>
+<main id="main"><slot/></main>
+<footer class="wrap foot"><a href={path(lang)}><img src="/seal.svg" alt="" width="29" height="32"/>{t.site} · {site.author[lang]}</a><div><a href={site.social.website}>{cn?'易安之路':'Eason'}</a><a href={site.social.x}>X</a><a href={rss}>RSS</a><a href={alternate}>{cn?'English':'中文'}</a></div></footer>
+<dialog id="search" aria-labelledby="search-title">
+ <div class="dialog-header"><h2 id="search-title">{t.panel}</h2><button data-close aria-label={t.close}><Icon name="close"/></button></div>
+ <label class="find"><Icon name="search"/><input type="search" placeholder={t.search} aria-label={t.search} autocomplete="off" id="query" autofocus/></label>
+ <div class="results">
+ {commands.map((cmd,i)=><button data-cmd={cmd.toLowerCase()} data-result={cmd+' '+t.spells[i]}><Icon name={i?'search':'moon'}/>{t.spells[i]} · {cmd}<small>{i?cn?'站内搜索':'Search':cn?'切换明暗':'Toggle theme'}</small></button>)}
+ {results.map(r=><a href={r.href} data-result={[r.title,r.summary,...r.tags,'series' in r?r.category+' '+r.series:r.tagline].join(' ')}><Icon name={'series' in r?'book':'works'}/>{r.title}<Icon name="arrow" size={16}/></a>)}
+ {routes.map(a=><a href={url(lang,a)} data-result={t.nav[a]+' '+t.rooms[a]}><Icon name="compass"/>{t.nav[a]} · {t.rooms[a]}<Icon name="arrow" size={16}/></a>)}
+ <p hidden role="status">{t.none}</p>
+ </div>
+</dialog>
+<dialog id="preferences" aria-labelledby="prefs-title">
+ <div class="dialog-header"><h2 id="prefs-title">{t.settings}</h2><button data-close aria-label={t.close}><Icon name="close"/></button></div>
+ {site.features.wand&&<div class="materials">{['walnut','ink','crystal','off'].map((id,i)=><button data-wood={id}>{t.mats[i]}</button>)}</div>}
+ <div class="options">{([['theme',t.theme],['motion',t.pause],['sound',t.sound]]).map(([pref,label])=><button role="switch" aria-checked="false" data-pref={pref}>{label}<i></i></button>)}</div>
+ <p class="tip">{cn?'按 ⌘ / Ctrl + K 打开'+t.panel+'。直接键入 '+commands[0]+' 切换明暗，'+commands[1]+' 搜索。':'Press ⌘ / Ctrl + K for spells. Type '+commands[0]+' for light or '+commands[1]+' for search.'}</p>
+</dialog>
+<div role="status" id="notice"></div>
+<script>
+  import { initUI } from '../lib/ui'
+  initUI()
+</script>
+</body></html>

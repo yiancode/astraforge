@@ -1,0 +1,50 @@
+---
+title: Start your first AI product with the deliverable
+summary: A bilingual counter sign for a small café gives the first version of an AI product a useful boundary.
+date: 2026-12-28
+category: Indie development
+tags: [AI products, Validation, SoloSaaS]
+series: Building solo
+work: solosaas
+---
+
+## Start at the counter
+
+Imagine a café is launching a drink and the owner wants help with AI marketing. Open an editor and you could spend half a day naming the items in a sidebar.
+
+I’d close the editor and ask one question.
+
+> What would you like to pull out of the printer before you open tomorrow morning?
+
+Suppose the answer is a bilingual card for the counter. Now the first version has a shape. Even the type size is something you can work out by standing where customers stand.
+
+## Make one by hand
+
+Try a single menu item. An osmanthus latte contains espresso, milk and osmanthus syrup. It costs 28 yuan and comes hot only.
+
+Give yourself four lines on a sheet of A6 paper.
+
+> **桂花拿铁 · ¥28**\
+> Osmanthus Latte\
+> 浓缩咖啡、牛奶、桂花糖浆\
+> Espresso, milk and osmanthus syrup · 仅热饮 / Hot only
+
+Print it and take a step back. Can you read the price? Replace the name with “Iced Shaken Pomelo Jasmine Americano” and check whether the price falls onto a line of its own.
+
+That small test tells you a surprising amount about where the work is.
+
+## Give the model a specific job
+
+I’d have the model translate the name and ingredients. The price comes straight from the input field. The template handles the serving temperature. A missing origin should stay blank.
+
+Here’s the first translation prompt I’d try.
+
+> Translate the supplied drink name and ingredients for a café counter sign. Return one English name and one line of ingredients in their original order. Flag ambiguous terms separately for me to check. Leave out any extra ingredients, origin claims, tasting notes or offers.
+
+Test a short name, a long name and a drink without a price. Check wrapping and make sure the missing price triggers a question. Leave room for a manual edit. The owner might already have a favorite English name.
+
+## Let the next action decide the next page
+
+Give the card to the owner and watch what happens. Half an hour adjusting spacing in a design app points to a layout problem. A request to process the entire menu makes a good case for batch import.
+
+I’d bring in SoloSaaS once someone needs to sign in regularly, save their work or pay per use. My favorite signal for a first release is a small request from behind the counter. “Can we do one more?”

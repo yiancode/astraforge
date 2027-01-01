@@ -1,0 +1,10 @@
+{
+  "name": "@astraforge/content",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    ".": "./index.ts",
+    "./*": "./*"
+  }
+}

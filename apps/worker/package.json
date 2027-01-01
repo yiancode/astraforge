@@ -1,0 +1,6 @@
+{
+  "name": "@astraforge/worker",
+  "type": "module",
+  "private": true,
+  "dependencies": {}
+}

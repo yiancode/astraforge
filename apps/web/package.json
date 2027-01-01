@@ -1,0 +1,29 @@
+{
+  "name": "@astraforge/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^5.16.0",
+    "@astrojs/mdx": "^4.3.0",
+    "@astrojs/rss": "^4.0.12",
+    "@astrojs/sitemap": "^3.6.0",
+    "gsap": "^3.13.0",
+    "@astraforge/content": "workspace:*",
+    "@astraforge/theme": "workspace:*",
+    "@astraforge/wand": "workspace:*",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.9.3",
+    "@types/node": "^24.0.0",
+    "@types/three": "0.180.0"
+  }
+}

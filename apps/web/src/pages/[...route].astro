@@ -1,0 +1,61 @@
+---
+import { getEntry, render } from 'astro:content'
+import { site } from '@site'
+import { words, type Area } from '@astraforge/theme'
+import type { Lang } from '@astraforge/content'
+import Layout from '../components/Layout.astro'
+import Gate from '../components/Gate.astro'
+import Journal from '../components/Journal.astro'
+import Paper from '../components/Paper.astro'
+import Works from '../components/Works.astro'
+import Reader from '../components/Reader.astro'
+import Inside from '../components/Inside.astro'
+import { catalog } from '../lib/data'
+
+export async function getStaticPaths() {
+  const pages = await Promise.all(
+    site.languages.map(async (lang) => {
+      const { posts, works } = await catalog(lang)
+      return [
+        '',
+        'works',
+        'blog',
+        'about',
+        'contact',
+        ...works.map((w) => 'works/' + w.slug),
+        ...posts.map((p) => 'blog/' + p.slug),
+      ].map((route) => ({
+        params: { route: [lang === 'en' ? 'en' : '', route].filter(Boolean).join('/') || undefined },
+        props: { lang, route },
+      }))
+    }),
+  )
+  return pages.flat()
+}
+interface Props {
+  lang: Lang
+  route: string
+}
+const { lang, route } = Astro.props,
+  t = words[lang]
+const { posts, works } = await catalog(lang)
+const [section, slug] = route.split('/')
+const area = (section || 'home') as Area
+const post = area === 'blog' ? posts.find((p) => p.slug === slug) : undefined
+const work = area === 'works' ? works.find((p) => p.slug === slug) : undefined
+const current = post || work
+const entry = current ? await getEntry(post ? 'posts' : 'works', lang + '/' + slug) : null
+const Content = entry ? (await render(entry)).Content : null
+const title = current?.title || (area === 'home' ? t.site : area === 'blog' ? t.book : t.nav[area])
+---
+<Layout {lang} {area} {title} {route} {posts} {works} description={current?.summary} image={current?.image}>
+ {area==='home'&&<><Gate {lang}/><Works home {works} {lang}/><Paper {lang} {posts} {works}/></>}
+ {area==='works'&&!work&&<>
+  <div class="intro wrap"><div class="eyebrow">{t.rooms.works} / WORKS</div><h1>{lang==='zh'?'我做的 AI 产品':'Independent AI products'}</h1>
+  <p>{lang==='zh'?'从搭建产品，到让人找到它，再用影像讲清楚它。这里记录了我做的三个工具和背后的取舍。':'Three tools for building, discovery and storytelling. Explore the decisions behind each one.'}</p></div>
+  <Works {lang} {works}/>
+ </>}
+ {area==='blog'&&!post&&<Journal {lang} {posts}/>}
+ {post&&Content&&<Reader {lang} {posts} {post} related={works.find(w=>w.slug===post.work)!}><Content/></Reader>}
+ {(area==='contact'||area==='about'||work)&&<Inside {lang} {posts} {work} {area}>{Content&&<Content/>}</Inside>}
+</Layout>

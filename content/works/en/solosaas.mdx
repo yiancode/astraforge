@@ -1,0 +1,29 @@
+---
+title: SoloSaaS
+summary: An open-source AI SaaS starter with sign-in, workspaces, payments, metered credits and an MCP server.
+date: 2026-12-20
+tags: [Next.js, TypeScript, MCP]
+tagline: Build an AI product
+url: https://solo.ai80.vip/
+---
+
+## A question that keeps coming back
+
+A menu translator is quick to prototype. Then the owner wants a colleague to use it. Who can see the menu? Whose credits pay for the work? What happens when a task fails?
+
+I put the parts that recur across products into SoloSaaS. It gives independent developers a Next.js starting point with accounts, workspaces and billing already connected.
+
+## Follow one counter sign
+
+Here’s an example of a product you could build with the starter.
+
+1. A café owner creates a workspace and invites the person who updates the drinks menu.
+2. The employee submits a drink name and ingredients. The app reserves credits before calling the model and settles against actual use.
+3. The owner buys more credits. The system checks the payment and grants the credits once, even if a notification arrives twice.
+4. For an assistant that works on the owner’s behalf, the MCP server provides a way into the same account and billing flow.
+
+## What I’d test before release
+
+Compare the charges for a short menu and a long one. Can you explain both? Replay a successful payment notification in a test environment and check the balance against the ledger.
+
+These checks matter when the owner is deciding whether to hand the tool to a colleague. They’re the reason I bundled workspaces and billing together.

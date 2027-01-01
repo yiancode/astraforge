@@ -1,0 +1,424 @@
+/* The living view through the arch stays visible during the first steps. */
+#journey {
+  color: #fff2d7;
+  font: 500 16px/1.6 var(--book-face);
+  margin: 0;
+  border: 0;
+  padding: 0;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  background: none;
+  overflow: hidden;
+  box-shadow: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  --edge: clamp(24px, 4vw, 98px);
+}
+#journey[open] {
+  animation: none;
+}
+#journey::backdrop {
+  background: none;
+  backdrop-filter: none;
+}
+html[data-crossing] :is(.mast, .gate .foyer, .gate .scene-bar) {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.36s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-crossing='approach']:not([data-motion='off']) .gate .landscape {
+    transform-origin: 63% 52%;
+    scale: 1.043;
+    transition: scale 2.4s cubic-bezier(0.22, 0.04, 0.28, 1);
+  }
+}
+html[data-crossing] .gate .landscape::after {
+  opacity: 0;
+  transition: opacity 0.64s;
+}
+.journey-view,
+.journey-lens {
+  position: absolute;
+  inset: 0;
+}
+.journey-view {
+  opacity: 0;
+  transition: none;
+  background: #111821;
+}
+.journey-view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+}
+.journey-view canvas:active {
+  cursor: grabbing;
+}
+#journey[data-running] .journey-view {
+  opacity: 1;
+}
+.journey-lens {
+  opacity: 0;
+  transition: opacity 1s;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 48%, transparent 45%, #040a1117 67%, #04060b65 105%),
+    linear-gradient(#060b1478, transparent 15%, transparent 81%, #01040ae3 107%);
+}
+.journey-head,
+.journey-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: absolute;
+  left: max(var(--edge), env(safe-area-inset-left));
+  right: max(var(--edge), env(safe-area-inset-right));
+  pointer-events: none;
+  text-shadow:
+    0 2px 8px #02060b,
+    0 1px 4px #070809;
+}
+.journey-head {
+  opacity: 1;
+  animation: cr-toolbar 0.54s ease both;
+  top: max(3.5%, env(safe-area-inset-top));
+}
+@keyframes cr-toolbar {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.journey-place {
+  transition: opacity 0.7s ease;
+}
+#journey:not([data-clear]) .journey-place,
+#journey[data-skyward] .journey-place {
+  opacity: 0;
+}
+#journey button {
+  font: inherit;
+  letter-spacing: 0.08em;
+  pointer-events: auto;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-shadow: inherit;
+  min-height: 44px;
+  min-width: 42px;
+  justify-content: center;
+  transition:
+    color 0.2s,
+    transform 0.2s;
+}
+#journey button:hover {
+  color: #ffdb9d;
+  transform: translateY(-1px);
+}
+#journey button svg {
+  filter: drop-shadow(0 1px 4px #040912);
+}
+.journey-place,
+.journey-tools,
+.journey-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.journey-place {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  gap: 18px;
+}
+.journey-place strong {
+  font: inherit;
+  letter-spacing: 0.32em;
+  margin-right: -0.32em;
+  white-space: nowrap;
+}
+.journey-place > span {
+  width: clamp(29px, 4vw, 76px);
+  height: 1px;
+  background: linear-gradient(to left, #ffdfa5ba, transparent);
+  position: relative;
+}
+.journey-place > span:after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  right: 0;
+  top: -1.5px;
+  background: #fde5b6;
+  transform: rotate(45deg);
+}
+.journey-place > span:last-child {
+  transform: rotate(180deg);
+}
+.journey-tools button span {
+  display: flex;
+}
+.journey-tools [aria-checked='true'] .mute,
+.journey-tools [aria-checked='false'] .hear {
+  display: none;
+}
+.journey-actions {
+  bottom: max(4.1%, env(safe-area-inset-bottom));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s;
+}
+#journey[data-clear] .journey-lens,
+#journey[data-clear] .journey-actions {
+  opacity: 1;
+  visibility: visible;
+}
+.journey-guide,
+.journey-touch {
+  font-size: 0.88em;
+  letter-spacing: 0.07em;
+  color: #f1e5d0e8;
+}
+.journey-right {
+  gap: clamp(20px, 2.1vw, 38px);
+}
+#journey #shortcut {
+  border: 1px solid #f9dca58c;
+  padding: 0 20px;
+  background: #080c1233;
+}
+#journey #walk-toggle i {
+  width: 9px;
+  height: 12px;
+  border-inline: 2px solid currentColor;
+}
+#journey[data-manual] #walk-toggle i {
+  border: 6px solid transparent;
+  width: 0;
+  height: 0;
+  border-left: 9px solid currentColor;
+  border-right: none;
+}
+#journey[data-inside] #shortcut {
+  display: none;
+}
+.journey-loading,
+.journey-notice,
+.journey-failed {
+  position: absolute;
+  top: 67%;
+  left: 50%;
+  translate: -50% -50%;
+  text-align: center;
+  letter-spacing: 0.19em;
+  pointer-events: none;
+  text-shadow:
+    0 2px 12px #060707,
+    0 1px 4px #111;
+}
+.journey-loading {
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: opacity 0.32s ease;
+  white-space: nowrap;
+}
+.journey-loading svg {
+  animation: cr-star 3s linear infinite;
+}
+@keyframes cr-star {
+  to {
+    transform: rotate(180deg);
+  }
+}
+#journey[open]:not([data-running], [data-failed]) .journey-loading {
+  animation: cr-late 0.35s 2.8s forwards;
+}
+@keyframes cr-late {
+  to {
+    opacity: 0.95;
+  }
+}
+#journey:is([data-running], [data-failed]) .journey-loading {
+  opacity: 0;
+}
+#journey[data-failed] .journey-view {
+  opacity: 0.86;
+}
+.journey-failed {
+  top: 50%;
+  width: min(84%, 410px);
+}
+#journey #retry-trip {
+  margin: 1em auto;
+  border: 1px solid #eed5ab88;
+  padding: 0 18px;
+}
+.journey-notice {
+  top: 77%;
+  opacity: 0;
+  white-space: nowrap;
+}
+.journey-notice.speak {
+  animation: cr-greet 4.3s 0.94s both;
+}
+.journey-notice small {
+  font:
+    clamp(10px, 0.94vw, 16px) Georgia,
+    serif;
+  letter-spacing: 0.4em;
+}
+.journey-notice p {
+  font-size: clamp(22px, 2.2vw, 42px);
+  margin-top: 0.18em;
+}
+@keyframes cr-greet {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  24%,
+  75% {
+    opacity: 1;
+  }
+}
+#stick,
+.journey-touch {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 800px) {
+  #journey {
+    --edge: 5vw;
+    font-size: 14px;
+  }
+  #journey button {
+    gap: 6px;
+  }
+  .journey-guide,
+  .journey-tools [data-open] span {
+    display: none;
+  }
+  #stick {
+    display: grid;
+    place-items: center;
+    pointer-events: auto;
+    touch-action: none;
+    width: 82px;
+    height: 82px;
+    border: 1px solid #f9e5bd65;
+    border-radius: 50%;
+    background: #07101a45;
+    position: relative;
+  }
+  #stick:before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    border: 1px dashed #fff2d52b;
+  }
+  #stick i {
+    width: 33px;
+    height: 33px;
+    background: #f6dfb355;
+    border: 1px solid #ffebc9a1;
+    box-shadow: 0 1px 8px #0004;
+    border-radius: 50%;
+  }
+  .journey-touch {
+    display: block;
+    position: absolute;
+    bottom: 113px;
+    left: 50%;
+    translate: -50%;
+    white-space: nowrap;
+    animation: cr-tip 6s 2s forwards;
+  }
+  @keyframes cr-tip {
+    to {
+      opacity: 0;
+    }
+  }
+  .journey-right {
+    gap: 16px;
+  }
+  #journey #shortcut {
+    padding: 0 12px;
+  }
+  .journey-tools {
+    gap: 0;
+  }
+  .journey-place {
+    gap: 8px;
+  }
+  .journey-place strong {
+    letter-spacing: 0.15em;
+  }
+  .journey-place > span {
+    width: 15px;
+  }
+  .journey-head {
+    top: max(1.7%, env(safe-area-inset-top));
+  }
+  .journey-actions {
+    bottom: max(4.5%, env(safe-area-inset-bottom));
+  }
+  .journey-notice {
+    top: 76%;
+  }
+}
+@media (max-width: 365px), (max-height: 480px) {
+  #journey {
+    font-size: 13px;
+  }
+  .journey-place > span,
+  .journey-touch {
+    display: none;
+  }
+  #stick {
+    width: 66px;
+    height: 66px;
+  }
+  .journey-actions {
+    bottom: max(3%, env(safe-area-inset-bottom));
+  }
+  .journey-notice {
+    top: 65%;
+  }
+}
+.journey-guide {
+  animation: cr-hint 1.22s 3.4s forwards;
+}
+@keyframes cr-hint {
+  to {
+    opacity: 0;
+  }
+}
+#journey[data-running]:not([data-clear]) .journey-view canvas {
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  #journey *,
+  html[data-crossing] .gate .landscape {
+    animation: none !important;
+    transition: none !important;
+  }
+  html[data-crossing] .gate .landscape {
+    scale: none;
+  }
+}

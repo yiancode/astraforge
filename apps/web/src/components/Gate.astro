@@ -1,0 +1,78 @@
+---
+import Icon from './Icon.astro'
+import Crossing from './Crossing.astro'
+import { words } from '@astraforge/theme'
+import { path, type Lang } from '@astraforge/content'
+import { site } from '@site'
+import '../styles/arrival.css'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const t = words[lang], cn = lang === 'zh'
+const rooms = ['about', 'blog', 'works', 'contact'] as const
+const pictograms = { about: 'about', works: 'works', blog: 'book', contact: 'contact' } as const
+---
+<section class="gate" data-sky>
+  <div class="landscape only-explore" data-sky>
+    <div class="film-frame" data-sky>
+      <picture>
+        <source media="(max-width:900px) and (max-aspect-ratio: 6/5)" srcset="/art/arrival-mobile.webp" width="898" height="1751"/>
+        <img class="backdrop" src="/art/arrival.webp" width="1672" height="941" fetchpriority="high" alt={t.view}/>
+      </picture>
+      <canvas id="dragon" aria-hidden="true"></canvas>
+      <button id="wake" aria-label={t.watch} title={t.watch}></button>
+      {rooms.map(r=><a class={'room room-'+r} href={path(lang,r)} aria-label={t.rooms[r]+' · '+t.nav[r]}>
+        <span class="locator"><Icon name={pictograms[r]} size={16}/>{t.rooms[r]}</span>
+      </a>)}
+    </div>
+  </div>
+  <div class="foyer">
+    <div class="eyebrow">{cn?t.brand:site.author.en.toUpperCase()+'’S ACADEMY'}</div>
+    <h1 class="only-explore">{t.site}</h1>
+    <h1 class="only-read">{cn?'你好，我是'+site.author.zh:'Hello, I’m '+site.author.en}</h1>
+    <p class="motto only-explore">{cn?'代码是咒语，AI 是魔法。':'Code is the spell. AI is the magic.'}</p>
+    <p class="bio">{cn?<>我是{site.author.zh}，AI 创作者与独立开发者。</>:'I’m '+site.author.en+', an AI creator and indie developer.'}</p>
+    <div class="actions">
+      <button class="explore only-explore" id="explore" aria-haspopup="dialog" aria-controls="journey">{cn?'探索书院':'Explore'}<Icon name="arrow" size={29}/></button>
+      <a class="text-link only-read" href={path(lang,'works')}>{t.nav.works}<Icon name="arrow"/></a>
+      <a class="read-book" href={path(lang,'blog')}><Icon name="book" size={28}/>{t.book}</a>
+    </div>
+  </div>
+  <div class="scene-bar only-explore">
+    <button data-pref="sound" role="switch" aria-checked="false" aria-label={t.sound} title={t.sound}>
+      <span class="off"><Icon name="mute" size={24}/>{cn?'音效关':'Sound off'}</span>
+      <span class="on"><Icon name="sound" size={24}/>{cn?'音效开':'Sound on'}</span>
+    </button>
+    <a class="scroll-cue" href="#selected" aria-label={cn?'向下探索':'Selected work'}>
+      <svg width="40" height="20" viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M2 3l18 14L38 3" stroke="currentColor" stroke-width="2.2"/></svg>
+    </a>
+  </div>
+</section>
+<Crossing lang={lang}/>
+<dialog id="map" aria-labelledby="map-title">
+  <div class="dialog-header"><h2 id="map-title">{t.menu}</h2><button data-close aria-label={t.close}><Icon name="close"/></button></div>
+  {rooms.map(r=><a class="map-way" href={path(lang,r)}><Icon name={pictograms[r]}/>{t.rooms[r]}<span>{t.nav[r]}</span><Icon name="arrow"/></a>)}
+  <button class="text-link" id="call"><Icon name="star"/>{t.watch}</button>
+</dialog>
+<script>
+  import { mountArrival } from '@astraforge/theme/arrival.ts'
+  import { connectBridge } from '../world/entry'
+  connectBridge()
+  const canvas = document.querySelector<HTMLCanvasElement>('#dragon')!
+  const portrait = matchMedia(document.querySelector<HTMLSourceElement>('.film-frame source')!.media)
+  mountArrival(canvas,portrait)
+  const mast = document.querySelector<HTMLElement>('.mast')!
+  const updateMast = () => mast.classList.toggle('scrolled', window.scrollY > 34)
+  updateMast()
+  addEventListener('scroll',updateMast,{passive:true})
+  const fly = () => {
+    document.querySelector<HTMLDialogElement>('#map')!.close()
+    document.querySelector<HTMLDialogElement>('#journey')!.close()
+    window.dispatchEvent(new Event('astra:dragon'))
+  }
+  document.getElementById('wake')!.onclick = fly
+  document.getElementById('call')!.onclick = fly
+</script>

@@ -1,0 +1,22 @@
+{
+  "name": "astraforge",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.22.1"
+  },
+  "type": "module",
+  "packageManager": "pnpm@11.29.1",
+  "scripts": {
+    "dev": "pnpm --filter @astraforge/web dev",
+    "build": "pnpm --filter @astraforge/web build",
+    "preview": "pnpm --filter @astraforge/web preview",
+    "check": "pnpm --filter @astraforge/web check",
+    "test": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.58.2",
+    "lighthouse": "^13.0.0"
+  }
+}
